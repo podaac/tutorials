@@ -1522,7 +1522,7 @@ optional arguments:
   -dy                   Flag to use start time (Year) of downloaded data for directory where data products will be downloaded.
   --offset OFFSET       Flag used to shift timestamp. Units are in hours, e.g. 10 or -10.
   -e EXTENSIONS, --extensions EXTENSIONS
-                        Regexps of extensions of products to download. Default is [.nc, .h5, .zip, .tar.gz, .tiff]
+                        Regexps of extensions of products to download. Default is [.nc, .h5, .zip, .tar.gz, .tiff, .tif]
   -gr GRANULENAME, --granule-name GRANULENAME
                         Flag to download specific granule from a collection. This parameter can only be used if you know the granule name. Only one granule name can be supplied. Supports wildcard search patterns allowing the user to identify multiple granules for download by using `?` for single- and `*` for multi-character expansion.
   --process PROCESS_CMD
@@ -1662,7 +1662,7 @@ optional arguments:
 <h3 class="anchored" data-anchor-id="setting-extensions">Setting extensions</h3>
 <p>Some collections have many files. To download a specific set of files, you can set the extensions on which downloads are filtered. By default, “.nc”, “.h5”, and “.zip” files are downloaded by default. The <code>-e</code> option is a regular expression check so you can do advanced things like <code>-e PTM_\\d+</code> to match <code>PTM_</code> followed by one or more digits- useful when the ending of a file has no suffix and has a number (1-12 for PTM, in this example)</p>
 <pre><code>-e EXTENSIONS, --extensions EXTENSIONS
-                      Regexps of extensions of products to download. Default is [.nc, .h5, .zip, .tar.gz, .tiff]</code></pre>
+                      Regexps of extensions of products to download. Default is [.nc, .h5, .zip, .tar.gz, .tiff, .tif]</code></pre>
 <p>An example of the -e usage- note the -e option is additive:</p>
 <pre><code>podaac-data-subscriber -c VIIRS_N20-OSPO-L2P-v2.61 -d ./data -e .nc -e .h5 -sd 2020-06-01T00:46:02Z -ed 2020-07-01T00:46:02Z</code></pre>
 <p>One may also specify a regular expression to select files. For example, the following are equivalent:</p>
@@ -1711,7 +1711,7 @@ optional arguments:
 -m MINUTES, --minutes MINUTES
                       How far back in time, in minutes, should the script look for data. If running this script as a cron, this value should be equal to or greater than how often your cron runs.
 -e EXTENSIONS, --extensions EXTENSIONS
-                      Regexps of extensions of products to download. Default is [.nc, .h5, .zip, .tar.gz, .tiff]
+                      Regexps of extensions of products to download. Default is [.nc, .h5, .zip, .tar.gz, .tiff, .tif]
 --process PROCESS_CMD
                       Processing command to run on each downloaded file (e.g., compression). Can be specified multiple times.
 --version             Display script version information and exit.
@@ -1719,7 +1719,8 @@ optional arguments:
 -p PROVIDER, --provider PROVIDER
                       Specify a provider for collection search. Default is POCLOUD.
 --dry-run             Search and identify files to download, but do not actually download them
---subset              Flag to enable subsetting on the specified collection</code></pre>
+--subset              Flag to enable subsetting on the specified collection
+--collection-version  Restrict download to files within a specific collection version</code></pre>
 <section id="run-the-script" class="level2">
 <h2 class="anchored" data-anchor-id="run-the-script">Run the Script</h2>
 <p>Usage:</p>
@@ -1817,7 +1818,7 @@ optional arguments:
 <h3 class="anchored" data-anchor-id="setting-extensions-1">Setting extensions</h3>
 <p>Some collections have many files. To download a specific set of files, you can set the extensions on which downloads are filtered. By default, “.nc”, “.h5”, and “.zip” files are downloaded by default. The <code>-e</code> option is a regular expression check so you can do advanced things like <code>-e PTM_\\d+</code> to match <code>PTM_</code> followed by one or more digits- useful when the ending of a file has no suffix and has a number (1-12 for PTM, in this example)</p>
 <pre><code>-e EXTENSIONS, --extensions EXTENSIONS
-                      Regexps of extensions of products to download. Default is [.nc, .h5, .zip, .tar.gz, .tiff]</code></pre>
+                      Regexps of extensions of products to download. Default is [.nc, .h5, .zip, .tar.gz, .tiff, .tif]</code></pre>
 <p>An example of the -e usage- note the -e option is additive:</p>
 <pre><code>podaac-data-subscriber -c VIIRS_N20-OSPO-L2P-v2.61 -d ./data -e .nc -e .h5</code></pre>
 <p>One may also specify a regular expression to select files. For example, the following are equivalent:</p>
