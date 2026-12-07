@@ -82,9 +82,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c97e1ae5109d40c5f020c4bc5e4463f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-8e671cc134e83dcbc732dae5695bc7f4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-c97e1ae5109d40c5f020c4bc5e4463f6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-42a5052bd623140481e8d76374b1de21.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-098b3037aaf4a2d90b5b6a3e1c468e8c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-42a5052bd623140481e8d76374b1de21.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -2118,7 +2118,7 @@ Class values found in the mosaics: [0, 1, 2, 3, 4, 10, 11, 12, 13, 14, 20, 21, 2
 </section>
 <section id="step-5-compare-surface-water-extent-with-river-stage-through-time" class="level2">
 <h2 class="anchored" data-anchor-id="step-5-compare-surface-water-extent-with-river-stage-through-time">Step 5: Compare Surface Water Extent with River Stage Through Time</h2>
-<p>Next, we read the daily river stage record for the Mississippi River at Vicksburg, MS. Stage is the height of the river surface above the gauge’s reference level (gauge zero, 46.23 ft NGVD29). For this gauge, flood stage is 43 ft, and the daily readings are taken at 08:00 Central time. The data are from the <a href="https://rivergages.mvr.usace.army.mil/WaterControl/stationinfo2.cfm?sid=CE40FF58&amp;fid=VCKM6&amp;dt=S">USACE Mississippi Valley Division RiverGages site (station Mississippi River @ Vicksburg, MS)</a>.</p>
+<p>Next, we read the daily river stage record for the Mississippi River at Vicksburg, MS. Stage is the height of the river surface above the gauge’s reference level (gauge zero, 46.23 ft NGVD29). For this gauge, flood stage is 43 ft, and the daily readings are taken at 08:00 Central time. The data are from the <a href="https://rivergages.mvr.usace.army.mil/WaterControl/stationinfo2.cfm?sid=CE40FF58&amp;fid=VCKM6&amp;dt=S">USACE Mississippi Valley Division RiverGages site (station Mississippi River @ Vicksburg, MS)</a> and the CSV used in this notebook can be downloaded from the <a href="../resources/usace_vicksburg_stage_20230101_20261201.csv">PO.DAAC GitHub repository</a>.</p>
 <p>The file used here (<code>usace_vicksburg_stage_20230101_20261201.csv</code>) has two columns: <code>date</code> (month/day/year) and <code>stage_ft</code>.</p>
 <div id="0d361433" class="cell" data-tags="[]" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read the Vicksburg gauge record (daily stage in feet) into a DataFrame</span></span>
@@ -2425,8 +2425,15 @@ if (outputEl) {{
 <section id="conclusions-and-further-work" class="level2">
 <h2 class="anchored" data-anchor-id="conclusions-and-further-work">Conclusions and Further Work</h2>
 <p>In this notebook, we retrieved OPERA DSWx-HLS surface water maps from the EGIS Image Service, removed cloudy and incomplete mosaics, calculated surface water extent through time, paired each observation with river stage from the Vicksburg gauge, and used piecewise linear regression to estimate the stage at which floodplain water extent starts to grow faster.</p>
-<p><strong>Result for this reach:</strong> - <strong>Critical stage:</strong> 25.1 ft - <strong>Plausible range:</strong> 20.0 to 27.1 ft - <strong>AIC difference (linear - piecewise):</strong> 43.7</p>
+<section id="result-for-this-reach" class="level4">
+<h4 class="anchored" data-anchor-id="result-for-this-reach"><strong>Result for this reach:</strong></h4>
+<ul>
+<li><strong>Critical stage:</strong> 25.1 ft</li>
+<li><strong>Plausible range:</strong> 20.0 to 27.1 ft</li>
+<li><strong>AIC difference (linear - piecewise):</strong> 43.7</li>
+</ul>
 <p>The critical stage we found is well below the flood stage of 43 ft listed by USACE. The two measure different things: flood stage is the level at which rising water begins to impact lives, property, or commerce, whereas the critical stage is where surface water extent in our area of interest starts to grow faster, which can happen well before damaging flooding. Our short record may also limit the comparison: it covers just under four years and has few observations near or above the 43 ft flood stage, so a longer record that includes both dry and very wet years could change the critical stage, reveal a second threshold at higher stages, and reduce the uncertainty.</p>
+</section>
 <section id="limitations" class="level3">
 <h3 class="anchored" data-anchor-id="limitations">Limitations</h3>
 <ul>
